@@ -34,7 +34,7 @@ ON true;
 4- Install Apache Jmeter and use this concurrency template. 
 https://github.com/NickAkincilar/Concurrency_Test_1B_Rows/blob/main/DBX_Concurrency_Test__API_Public.jmx
 
-Change the following variables under top level "Concurrency Demo" node properties:
+5- Change the following variables under top level "Concurrency Demo" node properties:
 
 - DBX_HOST:	youraccount.azuredatabricks.net
 - DBX_WAREHOUSE_ID:	your_dbx_warehouse_id
@@ -42,7 +42,14 @@ Change the following variables under top level "Concurrency Demo" node propertie
 - DBX_SCHEMA:	your_dbx_schema
 - DBX_TOKEN:	your_dbx_token
 
-5-  This is the query that will be executed by Apache Jmeter by replacing variables with unique valid store and date ranges for each query
+6- Download this filter file and point FILENAME in FILTERS section of the template to your copy. These are 10K unique valid combination of week & storeid values that Jmeter will use for the WHERE clause in each query to make them unique.
+
+https://github.com/NickAkincilar/Concurrency_Test_1B_Rows/blob/main/week_and_store_combos.csv
+
+
+
+
+ This is the query that will be executed by Apache Jmeter by replacing variables with unique valid store and date ranges for each query
 ```sql
 SELECT 
     s.STORE_NAME, 

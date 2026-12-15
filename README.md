@@ -32,6 +32,8 @@ ON true;
 ```
 
 4- Install Apache Jmeter and use this concurrency template. 
+https://github.com/NickAkincilar/Concurrency_Test_1B_Rows/blob/main/DBX_Concurrency_Test__API_Public.jmx
+
 Change the following variables under top level "Concurrency Demo" node properties:
 
 - DBX_HOST:	youraccount.azuredatabricks.net

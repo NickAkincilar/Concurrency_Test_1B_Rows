@@ -58,9 +58,9 @@ SELECT
     SUM(cs.QUANTITY) as TOTAL_QUANTITY, 
     SUM(cs.QUANTITY * p.UNIT_PRICE) as TOTAL_SALES, 
     current_timestamp() as dt
-FROM dhunt_bench.default.contoso_sales_1b cs 
-JOIN dhunt_bench.default.CONTOSO_STORES_interactive s ON cs.STORE_ID = s.STORE_ID 
-JOIN dhunt_bench.default.CONTOSO_PRODUCTS_interactive p ON cs.PRODUCT_ID = p.PRODUCT_ID 
+FROM contoso_sales_1b cs 
+JOIN CONTOSO_STORES s ON cs.STORE_ID = s.STORE_ID 
+JOIN CONTOSO_PRODUCTS p ON cs.PRODUCT_ID = p.PRODUCT_ID 
 WHERE 
 date_trunc('week', order_date) = '${myWeek}' 
 and 
